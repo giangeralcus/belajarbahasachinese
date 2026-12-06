@@ -1,33 +1,35 @@
-# Learn Chinese Beginner
+# Belajar Bahasa Chinese (Mandarin Pemula + Freight China)
 
-Public repo buat journey belajar Mandarin dari nol.
+Catatan belajar Mandarin dari nol untuk penutur Bahasa Indonesia, lengkap dengan **web trainer interaktif** (Flashcard + Audio `zh-CN` + Tone Lab + Quiz Cepat) dan modul kosakata **Freight Forwarding & Supplier China**.
 
-## Goal
-- Build daily habit (20-30 menit/hari)
-- Pinyin + tones foundation
-- Basic conversation and survival vocabulary
+Live trainer: **https://giangeralcus.github.io/belajarbahasachinese/**
 
-## Study Plan (First 4 Weeks)
-1. Week 1: Pinyin, initials/finals, 4 tones, numbers, greetings
-2. Week 2: Pronouns, basic sentence patterns, family words
-3. Week 3: Daily activities, time/date, simple questions
-4. Week 4: Review + short self-introduction recording
+## Isi Repo
 
-## Repo Structure
-- `notes/`: ringkasan materi harian
-- `vocab/`: daftar kosakata by topic
-- `practice/`: latihan speaking/listening/hanzi
-- `resources/`: links ke apps, channels, references
+| Path | Isi |
+|---|---|
+| `index.html`, `app.js`, `styles.css`, `data/vocab.js` | Web trainer tanpa build step — 48 kartu, audio Mandarin normal & pelan (0.65×), simpan progres di `localStorage` |
+| `notes/week-01-pinyin-tones.md` | Panduan Pinyin, 4 nada, jebakan bunyi (`q/x/zh/ch/sh/c/z`, `ü`), dan 3 aturan tone sandhi inti |
+| `vocab/hsk1-essentials.md` | Sapaan survival, angka (`两`, `百/千/万`), waktu, dan ungkapan chat kerja (`收到`, `确认`, `稍等`) |
+| `vocab/freight-china.md` | Istilah shipping Indonesia–China (FCL `整箱`, LCL `拼箱`, B/L `提单`, Packing List `装箱单`, Stuffing `装柜`, ETD/ETA) + kalimat WeChat ke pabrik/agent |
+| `practice/daily-drills.md` | Pola latihan harian 20 menit + tabel log |
+| `resources/README.md` | Daftar alat belajar gratis yang benar-benar kepakai |
 
-## How to Use
-1. Commit progress harian (even small).
-2. Keep vocab list simple and consistent.
-3. Add weekly reflection in `notes/`.
+## Jalankan Lokal
 
-## Starter Resources
-- HSK 1 vocabulary list
-- Pleco dictionary app
-- Mandarin listening channels for beginners
+Buka langsung lewat server statis (ES module butuh HTTP, bukan `file://`):
+
+```bash
+python -m http.server 8000
+# buka http://localhost:8000
+```
+
+Jalankan validasi dataset:
+
+```bash
+node --test tests/vocab.test.mjs
+```
 
 ## License
+
 MIT

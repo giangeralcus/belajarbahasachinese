@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Belajar Mandarin — HSK 1 &amp; Freight China</title>
+    <meta
+      name="description"
+      content="Latihan Mandarin pemula untuk penutur Indonesia: 4 nada & Pinyin, HSK 1 harian, dan istilah freight forwarding / supplier China."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">中</span>
+          <div>
+            <h1>Belajar Mandarin</h1>
+            <p class="subtitle">Pemula · HSK 1 · Freight &amp; Supplier China</p>
+          </div>
+        </div>
+        <div class="topbar-meta">
+          <label class="speed-toggle" title="Kecepatan suara Mandarin">
+            <input type="checkbox" id="slow-audio" />
+            <span>Audio pelan (0.65×)</span>
+          </label>
+          <span class="progress-pill" id="mastered-pill">0 / 0 hafal</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav class="tabs" role="tablist" aria-label="Mode latihan">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="flashcards">
+          Flashcard
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="tones">
+          Nada &amp; Pinyin
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="quiz">
+          Quiz Cepat
+        </button>
+      </nav>
+
+      <!-- FLASHCARDS -->
+      <section class="panel active" id="panel-flashcards" role="tabpanel">
+        <div class="toolbar">
+          <div class="chips" id="fc-categories" aria-label="Filter kategori"></div>
+          <div class="toolbar-actions">
+            <label class="inline-check">
+              <input type="checkbox" id="show-pinyin-front" checked />
+              <span>Tampilkan Pinyin di depan</span>
+            </label>
+            <label class="inline-check">
+              <input type="checkbox" id="hide-mastered" />
+              <span>Sembunyikan yang hafal</span>
+            </label>
+            <button class="btn btn-ghost" id="btn-shuffle" type="button">Acak</button>
+          </div>
+        </div>
+
+        <div class="card-stage">
+          <article class="flashcard" id="flashcard" tabindex="0" aria-live="polite">
+            <div class="card-top">
+              <span class="badge" id="card-category">Kategori</span>
+              <span class="counter" id="card-counter">1 / 1</span>
+            </div>
+
+            <div class="card-body">
+              <div class="hanzi" id="card-hanzi">你好</div>
+              <div class="pinyin" id="card-pinyin">nǐ hǎo</div>
+
+              <div class="card-back" id="card-back" hidden>
+                <div class="meaning-id" id="card-id">Halo</div>
+                <div class="meaning-en" id="card-en">Hello</div>
+                <div class="example-box">
+                  <div class="example-hanzi" id="card-ex-hanzi"></div>
+                  <div class="example-pinyin" id="card-ex-pinyin"></div>
+                  <div class="example-id" id="card-ex-id"></div>
+                  <button class="btn-link" id="btn-speak-example" type="button">
+                    Dengar contoh kalimat
+                  </button>
+                </div>
+                <p class="card-note" id="card-note" hidden></p>
+              </div>
+            </div>
+
+            <p class="card-hint" id="card-hint">Klik kartu atau tekan Spasi untuk melihat arti</p>
+          </article>
+        </div>
+
+        <div class="controls">
+          <button class="btn" id="btn-prev" type="button">← Sebelumnya</button>
+          <button class="btn btn-accent" id="btn-speak" type="button">Dengarkan (S)</button>
+          <button class="btn" id="btn-flip" type="button">Balik (Spasi)</button>
+          <button class="btn btn-ok" id="btn-mastered" type="button">Tandai Hafal (K)</button>
+          <button class="btn" id="btn-next" type="button">Berikutnya →</button>
+        </div>
+
+        <p class="audio-note" id="audio-status"></p>
+      </section>
+
+      <!-- TONES & PINYIN -->
+      <section class="panel" id="panel-tones" role="tabpanel" hidden>
+        <p class="lead">
+          Mandarin punya 4 nada utama. Beda nada mengubah arti total. Klik kartu contoh di bawah untuk mendengar perbedaannya.
+        </p>
+
+        <div class="tone-grid" id="tone-grid"></div>
+
+        <h2 class="section-title">Latihan Minimal Pair (Klik untuk Dengarkan)</h2>
+        <div class="pairs-list" id="pairs-list"></div>
+      </section>
+
+      <!-- QUIZ -->
+      <section class="panel" id="panel-quiz" role="tabpanel" hidden>
+        <div class="toolbar">
+          <div class="chips" id="quiz-categories" aria-label="Filter kategori quiz"></div>
+          <div class="quiz-stats">
+            <span>Skor: <strong id="quiz-score">0</strong></span>
+            <span>Streak: <strong id="quiz-streak">0</strong></span>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-prompt-row">
+            <div>
+              <div class="hanzi" id="quiz-hanzi">提单</div>
+              <div class="pinyin" id="quiz-pinyin">tí dān</div>
+            </div>
+            <button class="btn btn-accent" id="quiz-speak" type="button">Dengarkan</button>
+          </div>
+
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+
+          <div class="quiz-footer">
+            <button class="btn btn-accent" id="quiz-next" type="button" hidden>Soal Berikutnya →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>
+          Sumber catatan:
+          <a href="./notes/week-01-pinyin-tones.md">Pinyin &amp; Nada</a> ·
+          <a href="./vocab/hsk1-essentials.md">HSK 1</a> ·
+          <a href="./vocab/freight-china.md">Freight China</a> ·
+          <a href="./practice/daily-drills.md">Latihan Harian</a>
+        </span>
+        <button class="btn-link" id="btn-reset-progress" type="button">Reset progres lokal</button>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
